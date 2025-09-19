@@ -1,0 +1,103 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.item.active{
+    display: block;
+}
+
+.item {
+    display: none;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+}
+
+.item .title {
+    font-size: 12rem;
+    font-weight: bold;
+    color: #ffffff;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.fruit {
+    position: absolute;
+    top: 0;
+    left: 50px;
+    z-index: 2;
+    width: 90%;
+}
+
+.refri {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    width: 600px;
+}
+
+.arrow button {
+    padding: 20px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    font-weight: 500;
+    cursor: pointer;
+    background-color: #eee9;
+    border: 1px solid #eee9;
+    color: #eee;
+    z-index: 3;
+}
+
+.prev {
+    position: absolute;
+    top: 50%;
+    left: 5px;
+}
+
+.next {
+    position: absolute;
+    top: 50%;
+    right: 5px;
+}
+
+@keyframes animation {
+    from {
+        top: 100%;
+        opacity: 0;
+    }
+}
+
+.item.active img.fruit {
+    animation: animation 0.5s ease-in-out 1;
+}
+
+.item.active .title {
+    animation: animation 0.5s ease-in-out 1;
+}
+
+@media screen and (max-width:900px){
+    .item.active .title {
+        font-size: 6rem;
+    }
+
+    .refri {
+        width: 300px;
+    }
+
+    .fruit {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+}
